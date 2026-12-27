@@ -1,0 +1,20 @@
+{
+	"lights": { "available": 48, "total": 63 },
+	"sensors": {
+		"available": 52,
+		"total": 64,
+		"clip": { "available": 244, "total": 250 },
+		"zll": { "available": 59, "total": 64 },
+		"zgp": { "available": 64, "total": 64 }
+	},
+	"groups": { "available": 57, "total": 64 },
+	"scenes": { "available": 182, "total": 200, "lightstates": { "available": 1950, "total": 2048 } },
+	"rules": {
+		"available": 236,
+		"total": 250,
+		"conditions": { "available": 1460, "total": 1500 },
+		"actions": { "available": 965, "total": 1000 }
+	},
+	"schedules": { "available": 95, "total": 100 },
+	"resourcelinks": { "available": 60, "total": 64 }
+}

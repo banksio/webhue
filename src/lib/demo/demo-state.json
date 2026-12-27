@@ -1,0 +1,713 @@
+{
+	"lights": {
+		"1": { "name": "Living Ceiling Left", "type": "Extended color light", "modelid": "LCT015", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue color lamp", "state": { "on": true, "bri": 210, "ct": 366, "colormode": "ct", "reachable": true } },
+		"2": { "name": "Living Ceiling Right", "type": "Extended color light", "modelid": "LCT015", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue color lamp", "state": { "on": true, "bri": 210, "ct": 366, "colormode": "ct", "reachable": true } },
+		"3": { "name": "Living Floor Lamp", "type": "Extended color light", "modelid": "LCF002", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue Signe floor", "state": { "on": true, "bri": 165, "xy": [0.4573, 0.41], "colormode": "xy", "reachable": true } },
+		"4": { "name": "Kitchen Island 1", "type": "Color temperature light", "modelid": "LTW012", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue ambiance candle", "state": { "on": false, "bri": 254, "ct": 250, "colormode": "ct", "reachable": true } },
+		"5": { "name": "Kitchen Island 2", "type": "Color temperature light", "modelid": "LTW012", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue ambiance candle", "state": { "on": false, "bri": 254, "ct": 250, "colormode": "ct", "reachable": true } },
+		"6": { "name": "Kitchen Under Cabinet", "type": "Extended color light", "modelid": "LST002", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue lightstrip plus", "state": { "on": true, "bri": 120, "ct": 340, "colormode": "ct", "reachable": true } },
+		"7": { "name": "Hallway Pendant", "type": "Color temperature light", "modelid": "LTW010", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue ambiance lamp", "state": { "on": false, "bri": 140, "ct": 380, "colormode": "ct", "reachable": true } },
+		"8": { "name": "Landing Spot", "type": "Dimmable light", "modelid": "LWB010", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue white lamp", "state": { "on": false, "bri": 80, "reachable": true } },
+		"9": { "name": "Bedroom Ceiling", "type": "Extended color light", "modelid": "LCT015", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue color lamp", "state": { "on": false, "bri": 180, "ct": 447, "colormode": "ct", "reachable": true } },
+		"10": { "name": "Bedroom Nightstand L", "type": "Color temperature light", "modelid": "LTW012", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue ambiance lamp", "state": { "on": false, "bri": 40, "ct": 460, "colormode": "ct", "reachable": true } },
+		"11": { "name": "Bedroom Nightstand R", "type": "Color temperature light", "modelid": "LTW012", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue ambiance lamp", "state": { "on": false, "bri": 40, "ct": 460, "colormode": "ct", "reachable": true } },
+		"12": { "name": "Office Desk Strip", "type": "Extended color light", "modelid": "LST002", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue lightstrip plus", "state": { "on": true, "bri": 240, "ct": 230, "colormode": "ct", "reachable": true } },
+		"13": { "name": "Office Overhead", "type": "Color temperature light", "modelid": "LTW010", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue ambiance lamp", "state": { "on": true, "bri": 220, "ct": 245, "colormode": "ct", "reachable": true } },
+		"14": { "name": "Porch Lantern", "type": "Extended color light", "modelid": "LCS001", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue Lily outdoor", "state": { "on": false, "bri": 254, "ct": 366, "colormode": "ct", "reachable": false } },
+		"15": { "name": "Garage Bulb", "type": "Dimmable light", "modelid": "LWB010", "manufacturername": "Signify Netherlands B.V.", "productname": "Hue white lamp", "state": { "on": false, "bri": 254, "reachable": true } }
+	},
+	"groups": {
+		"1": { "name": "Living Room", "type": "Room", "class": "Living room", "lights": ["1", "2", "3"], "sensors": [], "state": { "all_on": true, "any_on": true }, "action": { "on": true, "bri": 195 } },
+		"2": { "name": "Kitchen", "type": "Room", "class": "Kitchen", "lights": ["4", "5", "6"], "sensors": [], "state": { "all_on": false, "any_on": true }, "action": { "on": true, "bri": 180 } },
+		"3": { "name": "Hallway", "type": "Room", "class": "Hallway", "lights": ["7", "8"], "sensors": ["2", "3", "4"], "state": { "all_on": false, "any_on": false }, "action": { "on": false, "bri": 100 } },
+		"4": { "name": "Bedroom", "type": "Room", "class": "Bedroom", "lights": ["9", "10", "11"], "sensors": ["5"], "state": { "all_on": false, "any_on": false }, "action": { "on": false, "bri": 40 } },
+		"5": { "name": "Office", "type": "Room", "class": "Office", "lights": ["12", "13"], "sensors": ["6"], "state": { "all_on": true, "any_on": true }, "action": { "on": true, "bri": 230 } },
+		"6": { "name": "Outside", "type": "Zone", "class": "Garden", "lights": ["14", "15"], "sensors": [], "state": { "all_on": false, "any_on": false }, "action": { "on": false } },
+		"7": { "name": "Downstairs", "type": "Zone", "class": "Downstairs", "lights": ["1", "2", "3", "4", "5", "6", "7"], "sensors": [], "state": { "all_on": false, "any_on": true }, "action": { "on": true } }
+	},
+	"config": {
+		"name": "Demo Hue Bridge",
+		"bridgeid": "001788FFFE00DEMO",
+		"mac": "00:17:88:00:de:mo",
+		"ipaddress": "192.168.1.42",
+		"apiversion": "1.69.0",
+		"swversion": "1969158020",
+		"modelid": "BSB002",
+		"localtime": "2026-12-27T01:10:00",
+		"UTC": "2026-12-27T01:10:00",
+		"timezone": "Europe/London",
+		"whitelist": {
+			"app-1": { "name": "Hue App#iPhone", "create date": "2023-01-14T18:22:00", "last use date": "2026-12-26T22:15:00" },
+			"app-2": { "name": "Hue Essentials#Pixel", "create date": "2024-03-02T09:10:00", "last use date": "2026-12-20T19:40:00" },
+			"app-3": { "name": "iConnectHue#OldPad", "create date": "2020-08-19T14:05:00", "last use date": "2021-11-04T08:00:00" },
+			"app-4": { "name": "webhue#browser", "create date": "2026-12-27T01:00:00", "last use date": "2026-12-27T01:09:50" }
+		}
+	},
+	"scenes": {
+		"liv-bright": {
+			"name": "Bright",
+			"type": "GroupScene",
+			"group": "1",
+			"lights": ["1", "2", "3"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"1": { "on": true, "bri": 254, "ct": 230 },
+				"2": { "on": true, "bri": 254, "ct": 230 },
+				"3": { "on": true, "bri": 254, "ct": 230 }
+			}
+		},
+		"liv-relax": {
+			"name": "Relax",
+			"type": "GroupScene",
+			"group": "1",
+			"lights": ["1", "2", "3"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"1": { "on": true, "bri": 144, "ct": 447 },
+				"2": { "on": true, "bri": 144, "ct": 447 },
+				"3": { "on": true, "bri": 120, "ct": 460 }
+			}
+		},
+		"liv-movie": {
+			"name": "Movie Night",
+			"type": "GroupScene",
+			"group": "1",
+			"lights": ["1", "2", "3"],
+			"owner": "app-2",
+			"recycle": false,
+			"lightstates": {
+				"1": { "on": false },
+				"2": { "on": false },
+				"3": { "on": true, "bri": 55, "xy": [0.64, 0.33] }
+			}
+		},
+		"kit-cook": {
+			"name": "Cooking",
+			"type": "GroupScene",
+			"group": "2",
+			"lights": ["4", "5", "6"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"4": { "on": true, "bri": 254, "ct": 220 },
+				"5": { "on": true, "bri": 254, "ct": 220 },
+				"6": { "on": true, "bri": 254, "ct": 220 }
+			}
+		},
+		"kit-dim": {
+			"name": "Late Snack",
+			"type": "GroupScene",
+			"group": "2",
+			"lights": ["4", "5", "6"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"4": { "on": false },
+				"5": { "on": false },
+				"6": { "on": true, "bri": 45, "ct": 454 }
+			}
+		},
+		"hal-bright": {
+			"name": "Hallway Day",
+			"type": "GroupScene",
+			"group": "3",
+			"lights": ["7", "8"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"7": { "on": true, "bri": 240, "ct": 300 },
+				"8": { "on": true, "bri": 200 }
+			}
+		},
+		"hal-night": {
+			"name": "Nightlight",
+			"type": "GroupScene",
+			"group": "3",
+			"lights": ["7", "8"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"7": { "on": true, "bri": 20, "ct": 454 },
+				"8": { "on": true, "bri": 12 }
+			}
+		},
+		"bed-bright": {
+			"name": "Bedroom Bright",
+			"type": "GroupScene",
+			"group": "4",
+			"lights": ["9", "10", "11"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"9": { "on": true, "bri": 254, "ct": 280 },
+				"10": { "on": true, "bri": 220, "ct": 310 },
+				"11": { "on": true, "bri": 220, "ct": 310 }
+			}
+		},
+		"bed-dim": {
+			"name": "Bedroom Night",
+			"type": "GroupScene",
+			"group": "4",
+			"lights": ["9", "10", "11"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"9": { "on": false },
+				"10": { "on": true, "bri": 20, "ct": 470 },
+				"11": { "on": true, "bri": 20, "ct": 470 }
+			}
+		},
+		"bed-read": {
+			"name": "Reading",
+			"type": "GroupScene",
+			"group": "4",
+			"lights": ["9", "10", "11"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"9": { "on": false },
+				"10": { "on": true, "bri": 175, "ct": 346 },
+				"11": { "on": true, "bri": 175, "ct": 346 }
+			}
+		},
+		"off-focus": {
+			"name": "Focus",
+			"type": "GroupScene",
+			"group": "5",
+			"lights": ["12", "13"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"12": { "on": true, "bri": 254, "ct": 233 },
+				"13": { "on": true, "bri": 254, "ct": 233 }
+			}
+		},
+		"off-warm": {
+			"name": "Warm Work",
+			"type": "GroupScene",
+			"group": "5",
+			"lights": ["12", "13"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"12": { "on": true, "bri": 160, "ct": 360 },
+				"13": { "on": true, "bri": 150, "ct": 360 }
+			}
+		},
+		"out-welcome": {
+			"name": "Welcome Home",
+			"type": "GroupScene",
+			"group": "6",
+			"lights": ["14", "15"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"14": { "on": true, "bri": 254, "ct": 366 },
+				"15": { "on": true, "bri": 254 }
+			}
+		},
+		"unused-party": {
+			"name": "Tropical Party 2022",
+			"type": "GroupScene",
+			"group": "1",
+			"lights": ["1", "2", "3", "99"],
+			"owner": "app-3",
+			"recycle": false,
+			"lightstates": {
+				"1": { "on": true, "bri": 254, "hue": 46920, "sat": 254 },
+				"2": { "on": true, "bri": 254, "hue": 12750, "sat": 254 }
+			}
+		},
+		"unused-winter": {
+			"name": "Arctic Aurora",
+			"type": "GroupScene",
+			"group": "1",
+			"lights": ["1", "2"],
+			"owner": "app-2",
+			"recycle": false,
+			"lightstates": {
+				"1": { "on": true, "bri": 200, "ct": 153 },
+				"2": { "on": true, "bri": 200, "ct": 153 }
+			}
+		},
+		"labs-sunset": {
+			"name": "Labs Candlelight",
+			"type": "GroupScene",
+			"group": "4",
+			"lights": ["10", "11"],
+			"owner": "orphan-old-labs",
+			"recycle": false,
+			"lightstates": {
+				"10": { "on": true, "bri": 90, "ct": 490 },
+				"11": { "on": true, "bri": 90, "ct": 490 }
+			}
+		},
+		"hall-energize": {
+			"name": "Energize",
+			"type": "GroupScene",
+			"group": "3",
+			"lights": ["7", "8"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"7": { "on": true, "bri": 254, "ct": 156 },
+				"8": { "on": true, "bri": 254 }
+			}
+		},
+		"down-all": {
+			"name": "Downstairs Evening",
+			"type": "GroupScene",
+			"group": "7",
+			"lights": ["1", "2", "3", "4", "5", "6", "7"],
+			"owner": "app-1",
+			"recycle": false,
+			"lightstates": {
+				"1": { "on": true, "bri": 130, "ct": 420 },
+				"2": { "on": true, "bri": 130, "ct": 420 },
+				"3": { "on": true, "bri": 150, "ct": 430 },
+				"4": { "on": true, "bri": 80, "ct": 420 },
+				"5": { "on": true, "bri": 80, "ct": 420 },
+				"6": { "on": true, "bri": 110, "ct": 420 },
+				"7": { "on": true, "bri": 60, "ct": 420 }
+			}
+		}
+	},
+	"sensors": {
+		"1": {
+			"name": "Daylight",
+			"type": "Daylight",
+			"modelid": "PHDL00",
+			"manufacturername": "Signify Netherlands B.V.",
+			"state": { "daylight": false, "lastupdated": "2026-12-26T15:58:00" },
+			"config": { "on": true, "configured": true, "sunriseoffset": 30, "sunsetoffset": -30 }
+		},
+		"2": {
+			"name": "Hallway motion",
+			"type": "ZLLPresence",
+			"modelid": "SML003",
+			"manufacturername": "Signify Netherlands B.V.",
+			"state": { "presence": false, "lastupdated": "2026-12-27T01:02:14" },
+			"config": { "on": true, "reachable": true, "battery": 82 }
+		},
+		"3": {
+			"name": "Hallway light level",
+			"type": "ZLLLightLevel",
+			"modelid": "SML003",
+			"manufacturername": "Signify Netherlands B.V.",
+			"state": { "lightlevel": 4500, "dark": true, "daylight": false, "lastupdated": "2026-12-27T01:02:14" },
+			"config": { "on": true, "reachable": true, "battery": 82 }
+		},
+		"4": {
+			"name": "Hallway temperature",
+			"type": "ZLLTemperature",
+			"modelid": "SML003",
+			"manufacturername": "Signify Netherlands B.V.",
+			"state": { "temperature": 1950, "lastupdated": "2026-12-27T01:05:00" },
+			"config": { "on": true, "reachable": true, "battery": 15 }
+		},
+		"5": {
+			"name": "Bedroom dimmer",
+			"type": "ZLLSwitch",
+			"modelid": "RWL022",
+			"manufacturername": "Signify Netherlands B.V.",
+			"state": { "buttonevent": 1002, "lastupdated": "2026-12-26T23:18:42" },
+			"config": { "on": true, "reachable": true, "battery": 64 }
+		},
+		"6": {
+			"name": "Office Tap Dial",
+			"type": "ZLLSwitch",
+			"modelid": "RDM002",
+			"manufacturername": "Signify Netherlands B.V.",
+			"state": { "buttonevent": 1002, "lastupdated": "2026-12-26T20:10:03" },
+			"config": { "on": true, "reachable": true, "battery": 91 }
+		},
+		"10": {
+			"name": "Hallway motion state",
+			"type": "CLIPGenericStatus",
+			"modelid": "CLIPSTATUS",
+			"manufacturername": "Signify",
+			"owner": "app-1",
+			"state": { "status": 0, "lastupdated": "2026-12-27T01:03:00" },
+			"config": { "on": true, "reachable": true }
+		},
+		"11": {
+			"name": "Night Mode Flag",
+			"type": "CLIPGenericFlag",
+			"modelid": "CLIPFLAG",
+			"manufacturername": "Hue Essentials",
+			"owner": "app-2",
+			"state": { "flag": false, "lastupdated": "2026-12-26T23:00:00" },
+			"config": { "on": true, "reachable": true }
+		},
+		"12": {
+			"name": "Loop Helper A",
+			"type": "CLIPGenericFlag",
+			"modelid": "CLIPFLAG",
+			"manufacturername": "Custom",
+			"owner": "orphan-old-labs",
+			"state": { "flag": false, "lastupdated": "2026-12-27T00:59:10" },
+			"config": { "on": true, "reachable": true }
+		},
+		"13": {
+			"name": "Loop Helper B",
+			"type": "CLIPGenericFlag",
+			"modelid": "CLIPFLAG",
+			"manufacturername": "Custom",
+			"owner": "orphan-old-labs",
+			"state": { "flag": true, "lastupdated": "2026-12-27T00:59:12" },
+			"config": { "on": true, "reachable": true }
+		},
+		"14": {
+			"name": "Unused Vacation Flag",
+			"type": "CLIPGenericFlag",
+			"modelid": "CLIPFLAG",
+			"manufacturername": "iConnectHue",
+			"owner": "app-3",
+			"state": { "flag": false, "lastupdated": "2022-07-12T10:00:00" },
+			"config": { "on": true, "reachable": true }
+		},
+		"15": {
+			"name": "Bedroom Dimmer Override",
+			"type": "CLIPGenericFlag",
+			"modelid": "CLIPFLAG",
+			"manufacturername": "Hue Essentials",
+			"owner": "app-2",
+			"state": { "flag": false, "lastupdated": "2026-12-26T23:18:42" },
+			"config": { "on": true, "reachable": true }
+		}
+	},
+	"rules": {
+		"1": {
+			"name": "Hallway motion day",
+			"owner": "app-1",
+			"created": "2023-02-01T10:00:00",
+			"lasttriggered": "2026-12-26T15:12:00",
+			"timestriggered": 412,
+			"status": "enabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/2/state/presence", "operator": "eq", "value": "true" },
+				{ "address": "/sensors/3/state/dark", "operator": "eq", "value": "true" },
+				{ "address": "/config/localtime", "operator": "in", "value": "T07:00:00/T22:00:00" }
+			],
+			"actions": [
+				{ "address": "/groups/3/action", "method": "PUT", "body": { "scene": "hal-bright", "transitiontime": 4 } },
+				{ "address": "/sensors/10/state", "method": "PUT", "body": { "status": 1 } }
+			]
+		},
+		"2": {
+			"name": "Hallway motion night",
+			"owner": "app-1",
+			"created": "2023-02-01T10:00:00",
+			"lasttriggered": "2026-12-27T01:02:14",
+			"timestriggered": 1245,
+			"status": "enabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/2/state/presence", "operator": "eq", "value": "true" },
+				{ "address": "/sensors/3/state/dark", "operator": "eq", "value": "true" },
+				{ "address": "/config/localtime", "operator": "in", "value": "T22:00:00/T07:00:00" }
+			],
+			"actions": [
+				{ "address": "/groups/3/action", "method": "PUT", "body": { "scene": "hal-night", "transitiontime": 4 } },
+				{ "address": "/sensors/10/state", "method": "PUT", "body": { "status": 1 } }
+			]
+		},
+		"3": {
+			"name": "Hallway motion off",
+			"owner": "app-1",
+			"created": "2023-02-01T10:00:00",
+			"lasttriggered": "2026-12-27T01:04:15",
+			"timestriggered": 1650,
+			"status": "enabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/2/state/presence", "operator": "eq", "value": "false" },
+				{ "address": "/sensors/2/state/presence", "operator": "ddx", "value": "PT00:02:00" },
+				{ "address": "/sensors/10/state/status", "operator": "eq", "value": "1" }
+			],
+			"actions": [
+				{ "address": "/groups/3/action", "method": "PUT", "body": { "on": false } },
+				{ "address": "/sensors/10/state", "method": "PUT", "body": { "status": 0 } }
+			]
+		},
+		"4": {
+			"name": "Bedroom dimmer ON (Hue app)",
+			"owner": "app-1",
+			"created": "2023-01-20T12:00:00",
+			"lasttriggered": "2026-12-26T23:18:42",
+			"timestriggered": 620,
+			"status": "enabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/5/state/buttonevent", "operator": "eq", "value": "1002" },
+				{ "address": "/sensors/5/state/lastupdated", "operator": "dx" }
+			],
+			"actions": [
+				{ "address": "/groups/4/action", "method": "PUT", "body": { "scene": "bed-bright" } }
+			]
+		},
+		"5": {
+			"name": "Bedroom dimmer ON (rogue override)",
+			"owner": "app-2",
+			"created": "2024-05-11T21:30:00",
+			"lasttriggered": "2026-12-26T23:18:42",
+			"timestriggered": 318,
+			"status": "enabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/5/state/buttonevent", "operator": "eq", "value": "1002" },
+				{ "address": "/sensors/5/state/lastupdated", "operator": "dx" }
+			],
+			"actions": [
+				{ "address": "/groups/4/action", "method": "PUT", "body": { "scene": "bed-dim" } },
+				{ "address": "/sensors/15/state", "method": "PUT", "body": { "flag": true } }
+			]
+		},
+		"6": {
+			"name": "Bedroom dimmer OFF",
+			"owner": "app-1",
+			"created": "2023-01-20T12:00:00",
+			"lasttriggered": "2026-12-26T23:55:00",
+			"timestriggered": 598,
+			"status": "enabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/5/state/buttonevent", "operator": "eq", "value": "4002" },
+				{ "address": "/sensors/5/state/lastupdated", "operator": "dx" }
+			],
+			"actions": [
+				{ "address": "/groups/4/action", "method": "PUT", "body": { "on": false } }
+			]
+		},
+		"7": {
+			"name": "Ghost 3am Wake-Up Leftover",
+			"owner": "orphan-old-labs",
+			"created": "2021-04-02T03:00:00",
+			"lasttriggered": "2026-12-27T01:08:00",
+			"timestriggered": 94,
+			"status": "enabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/11/state/flag", "operator": "eq", "value": "true" }
+			],
+			"actions": [
+				{ "address": "/lights/9/state", "method": "PUT", "body": { "on": true, "bri": 254 } }
+			]
+		},
+		"8": {
+			"name": "Feedback Loop A -> B",
+			"owner": "orphan-old-labs",
+			"created": "2021-09-10T18:00:00",
+			"lasttriggered": "2026-12-27T00:59:10",
+			"timestriggered": 2048,
+			"status": "enabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/12/state/flag", "operator": "eq", "value": "true" }
+			],
+			"actions": [
+				{ "address": "/sensors/13/state", "method": "PUT", "body": { "flag": true } }
+			]
+		},
+		"9": {
+			"name": "Feedback Loop B -> A",
+			"owner": "orphan-old-labs",
+			"created": "2021-09-10T18:00:00",
+			"lasttriggered": "2026-12-27T00:59:12",
+			"timestriggered": 2047,
+			"status": "enabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/13/state/flag", "operator": "eq", "value": "true" }
+			],
+			"actions": [
+				{ "address": "/sensors/12/state", "method": "PUT", "body": { "flag": true } }
+			]
+		},
+		"10": {
+			"name": "Deleted sensor rule",
+			"owner": "app-1",
+			"created": "2022-05-01T08:00:00",
+			"lasttriggered": "none",
+			"timestriggered": 0,
+			"status": "resourcedeleted",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/99/state/presence", "operator": "eq", "value": "true" }
+			],
+			"actions": [
+				{ "address": "/scenes/deleted-scene", "method": "PUT", "body": { "on": true } }
+			]
+		},
+		"11": {
+			"name": "Night Override -> Bedroom Night",
+			"owner": "app-2",
+			"created": "2024-05-12T10:00:00",
+			"lasttriggered": "2026-12-26T23:18:43",
+			"timestriggered": 120,
+			"status": "enabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/15/state/flag", "operator": "eq", "value": "true" }
+			],
+			"actions": [
+				{ "address": "/lights/10/state", "method": "PUT", "body": { "on": true, "bri": 18, "ct": 470 } }
+			]
+		},
+		"12": {
+			"name": "Office Tap Dial Focus",
+			"owner": "app-1",
+			"created": "2024-01-10T09:00:00",
+			"lasttriggered": "2026-12-26T20:10:03",
+			"timestriggered": 340,
+			"status": "enabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/6/state/buttonevent", "operator": "eq", "value": "1002" },
+				{ "address": "/sensors/6/state/lastupdated", "operator": "dx" }
+			],
+			"actions": [
+				{ "address": "/groups/5/action", "method": "PUT", "body": { "scene": "off-focus" } }
+			]
+		},
+		"13": {
+			"name": "Unlinked Evening Kitchen Rule",
+			"owner": "app-1",
+			"created": "2023-11-01T17:00:00",
+			"lasttriggered": "2026-12-26T16:00:00",
+			"timestriggered": 88,
+			"status": "enabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/1/state/daylight", "operator": "eq", "value": "false" }
+			],
+			"actions": [
+				{ "address": "/groups/2/action", "method": "PUT", "body": { "scene": "kit-cook" } }
+			]
+		},
+		"14": {
+			"name": "Sunset Porch On",
+			"owner": "app-1",
+			"created": "2023-06-15T20:00:00",
+			"lasttriggered": "2026-12-26T15:58:00",
+			"timestriggered": 490,
+			"status": "disabled",
+			"recycle": false,
+			"conditions": [
+				{ "address": "/sensors/1/state/daylight", "operator": "eq", "value": "false" }
+			],
+			"actions": [
+				{ "address": "/lights/14/state", "method": "PUT", "body": { "on": true, "bri": 254 } }
+			]
+		}
+	},
+	"schedules": {
+		"1": {
+			"name": "3am Mystery All Lights On",
+			"description": "Old holiday test that targets /groups/0",
+			"command": { "address": "/api/app-3/groups/0/action", "method": "PUT", "body": { "on": true, "bri": 254 } },
+			"localtime": "W127/T03:00:00",
+			"time": "W127/T03:00:00",
+			"status": "enabled",
+			"owner": "app-3",
+			"recycle": false
+		},
+		"2": {
+			"name": "Weekday Morning Wake",
+			"description": "Turns on downstairs at 07:00 on weekdays",
+			"command": { "address": "/api/app-1/groups/7/action", "method": "PUT", "body": { "scene": "down-all" } },
+			"localtime": "W124/T07:00:00",
+			"time": "W124/T07:00:00",
+			"status": "enabled",
+			"owner": "app-1",
+			"recycle": false
+		},
+		"3": {
+			"name": "Night Mode Trigger",
+			"description": "Sets Night Mode Flag at 23:00 with random offset",
+			"command": { "address": "/api/app-2/sensors/11/state", "method": "PUT", "body": { "flag": true } },
+			"localtime": "W127/T23:00:00A00:15:00",
+			"time": "W127/T23:00:00A00:15:00",
+			"status": "enabled",
+			"owner": "app-2",
+			"recycle": false
+		},
+		"4": {
+			"name": "New Year's Eve 2025",
+			"description": "One-off schedule left over from last year",
+			"command": { "address": "/api/app-1/groups/1/action", "method": "PUT", "body": { "scene": "liv-bright" } },
+			"localtime": "2025-12-31T23:59:00",
+			"time": "2025-12-31T23:59:00",
+			"status": "disabled",
+			"owner": "app-1",
+			"recycle": false
+		},
+		"5": {
+			"name": "Kitchen Auto-Off Timer",
+			"description": "10 minute timer",
+			"command": { "address": "/api/app-1/groups/2/action", "method": "PUT", "body": { "on": false } },
+			"localtime": "PT00:10:00",
+			"status": "disabled",
+			"owner": "app-1",
+			"recycle": false
+		}
+	},
+	"resourcelinks": {
+		"1": {
+			"name": "Hallway Motion Sensor",
+			"description": "Official Hue motion bundle",
+			"classid": 10010,
+			"owner": "app-1",
+			"recycle": false,
+			"links": [
+				"/sensors/2",
+				"/sensors/3",
+				"/sensors/4",
+				"/sensors/10",
+				"/rules/1",
+				"/rules/2",
+				"/rules/3",
+				"/groups/3"
+			]
+		},
+		"2": {
+			"name": "Bedroom Dimmer Setup",
+			"description": "Official Hue dimmer bundle",
+			"classid": 10000,
+			"owner": "app-1",
+			"recycle": false,
+			"links": [
+				"/sensors/5",
+				"/rules/4",
+				"/rules/6",
+				"/groups/4"
+			]
+		},
+		"3": {
+			"name": "Office Tap Dial",
+			"description": "Office switch bundle",
+			"classid": 10000,
+			"owner": "app-1",
+			"recycle": false,
+			"links": [
+				"/sensors/6",
+				"/rules/12",
+				"/groups/5"
+			]
+		},
+		"4": {
+			"name": "Broken Labs Bundle",
+			"description": "Leftover Hue Labs formula referencing deleted schedule",
+			"classid": 5000,
+			"owner": "orphan-old-labs",
+			"recycle": false,
+			"links": [
+				"/schedules/99",
+				"/scenes/labs-sunset"
+			]
+		}
+	}
+}
