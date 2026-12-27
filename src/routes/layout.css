@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+	:root {
+		color-scheme: light;
+	}
+	:root.dark {
+		color-scheme: dark;
+	}
+
+	html,
+	body {
+		height: 100%;
+		margin: 0;
+		font-family:
+			ui-sans-serif,
+			system-ui,
+			-apple-system,
+			BlinkMacSystemFont,
+			'Segoe UI',
+			Roboto,
+			sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	code,
+	pre,
+	.font-mono {
+		font-family:
+			ui-monospace,
+			SFMono-Regular,
+			Menlo,
+			Monaco,
+			Consolas,
+			'Liberation Mono',
+			monospace;
+	}
+}
+
+/* Dense desktop scrollbars */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+::-webkit-scrollbar-thumb {
+	background: rgba(120, 130, 145, 0.35);
+	border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: rgba(120, 130, 145, 0.55);
+}
+
+/* Svelte Flow subtle overrides for dense desktop look */
+.svelte-flow {
+	--xy-background-color-default: transparent;
+}
